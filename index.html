@@ -9,28 +9,33 @@
 <meta name="apple-mobile-web-app-title" content="Kasse">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
+<link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
 <title>Weihnachtsmarkt-Kasse</title>
 <style>
 /*
 VOICE: warm, ruhig, schnell – ein Werkzeug für kalte Finger am Abend
 IDEA: Kassenbon auf dem Holztresen einer Bude
 PICTURE: große Produkt-Tasten links, Papier-Bon mit riesiger Summe rechts
-COLOUR and TYPE: Tannengrün-Grund, Bon-Papier, Glühweinrot, Goldakzent für Pfand; Systemschrift (offline)
+COLOUR and TYPE: Tannengrün-Grund, Bon-Papier, Glühweinrot, Goldakzent für Pfand; Outfit (wie Preistafel, lokal eingebunden für offline)
 LAYOUT: Tablet quer: Raster | Bon. Hochkant/Telefon: gestapelt
 */
+@font-face{font-family:"Outfit";src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--bg:#123326;--bg2:#1a4334;--paper:#fffaf2;--ink:#1d1a17;--mut:#6f665c;--red:#b81f2d;--red2:#951722;--gold:#e8b53e;--line:#e7dfd2}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:#fff;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.4 "Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:16px;min-height:100%;padding:16px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.01em}
 .hr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.stands{display:flex;background:var(--bg2);border-radius:12px;padding:4px;gap:4px}
-.stands button{background:transparent;min-height:40px;padding:0 14px;border-radius:9px;font-weight:700;color:#cfe0d6;white-space:nowrap}
-.stands button.on{background:var(--paper);color:var(--ink)}
+.standl{background:var(--bg2);border-radius:12px;padding:0 14px;min-height:48px;display:flex;align-items:center;gap:6px;font-weight:700;color:#cfe0d6;white-space:nowrap}
+.standl strong{color:#fff}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:6px}
+.picks button{background:#f0e8db;color:var(--ink);border-radius:14px;min-height:72px;font-size:20px;font-weight:800}
+.picks button.on{background:var(--ink);color:var(--paper)}
+.curst{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f6efe3;border-radius:12px;padding:10px 12px;font-weight:700}
 .ghost{background:var(--bg2);border-radius:12px;padding:10px 16px;min-height:48px;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .tile{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;padding:14px 14px 12px;min-height:100px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;box-shadow:0 3px 0 #0b2219;transition:transform .06s}
@@ -38,8 +43,8 @@ h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.01em}
 .tile b{font-size:17px;line-height:1.2;font-weight:700;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 .tile .p{font-size:21px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tile .ft{display:flex;align-items:flex-end;justify-content:space-between;gap:6px}
-.tile .ic{font-size:30px;line-height:1}
-.line .ic{margin-right:4px}
+.tile .ic{width:48px;height:48px;flex:none;margin:-4px -4px -2px 0}
+.line .ic{width:24px;height:24px;vertical-align:-6px;margin-right:6px}
 .tile .n{position:absolute;top:-8px;right:-8px;background:var(--red);color:#fff;font-weight:800;min-width:34px;height:34px;border-radius:17px;display:grid;place-items:center;padding:0 8px;font-size:17px;box-shadow:0 2px 0 var(--red2)}
 .tile .n:empty{display:none}
 h2{font-size:15px;font-weight:600;color:#cfe0d6;margin:22px 0 10px}
@@ -81,9 +86,13 @@ h2{font-size:15px;font-weight:600;color:#cfe0d6;margin:22px 0 10px}
 .undo:disabled{opacity:.4}
 .next{background:var(--red);color:#fff;border-radius:14px;min-height:60px;font-weight:800;font-size:19px;box-shadow:0 3px 0 var(--red2)}
 .next:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red2)}
+.upd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--gold);color:#2a1d00;border-radius:12px;padding:8px 8px 8px 14px;margin-bottom:12px;font-weight:700}
+.upd[hidden]{display:none}
+.upd button{background:#2a1d00;color:var(--gold);border-radius:10px;min-height:44px;padding:0 14px;font-weight:800}
 .foot{color:#8fb3a1;font-size:13px;margin-top:18px}
 /* Einstellungen */
 .ov{position:fixed;inset:0;background:rgba(5,15,10,.7);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;z-index:10}
+#pick{z-index:20}
 .ov.open{display:flex}
 .dlg{background:var(--paper);color:var(--ink);border-radius:18px;width:min(640px,100%);padding:20px}
 .dlg h3{margin:0 0 4px;font-size:22px}
@@ -107,7 +116,6 @@ h2{font-size:15px;font-weight:600;color:#cfe0d6;margin:22px 0 10px}
 @media(max-width:520px){
   .ed{grid-template-columns:minmax(0,1fr) 92px 44px}
   .notes button{font-size:14px}
-  .stands button{padding:0 10px}
 }
 @media(prefers-reduced-motion:reduce){.tile,.retb,.next{transition:none}}
 </style>
@@ -118,10 +126,11 @@ h2{font-size:15px;font-weight:600;color:#cfe0d6;margin:22px 0 10px}
     <header>
       <h1>Weihnachtsmarkt-Kasse</h1>
       <div class="hr">
-        <div class="stands" id="stands" role="tablist" aria-label="Stand"></div>
-        <button class="ghost" id="openSet">Produkte &amp; Preise</button>
+        <span class="standl" id="standl"></span>
+        <button class="ghost" id="openSet">☰ Menü</button>
       </div>
     </header>
+    <div class="upd" id="upd" hidden><span>Neue Version bereit. Sie wird nach dieser Bestellung geladen.</span><button id="updNow">Jetzt laden</button></div>
     <div class="grid" id="grid"></div>
     <h2>Pfand</h2>
     <div class="ret" id="ret"></div>
@@ -150,9 +159,11 @@ h2{font-size:15px;font-weight:600;color:#cfe0d6;margin:22px 0 10px}
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dT">
   <div class="dlg">
-    <h3 id="dT">Produkte &amp; Preise</h3>
+    <h3 id="dT">Menü</h3>
+    <h4>Standort</h4>
+    <div class="curst"><span id="curSt"></span><button class="b2" id="chgSt">Standort wechseln</button></div>
+    <h4>Produkte &amp; Preise</h4>
     <p id="dSub"></p>
-    <h4>Produkte</h4>
     <div id="edP"></div>
     <button class="b2" id="addP">+ Produkt</button>
     <h4>Pfand-Arten</h4>
@@ -163,6 +174,15 @@ h2{font-size:15px;font-weight:600;color:#cfe0d6;margin:22px 0 10px}
       <div><button class="b2" id="reset">Originalpreise laden</button></div>
       <div><button class="b2" id="cancel">Abbrechen</button><button class="b1" id="save">Speichern</button></div>
     </div>
+  </div>
+</div>
+
+<div class="ov" id="pick" role="dialog" aria-modal="true" aria-labelledby="pT">
+  <div class="dlg">
+    <h3 id="pT">Welcher Standort?</h3>
+    <p id="pSub">Wird auf diesem Gerät gespeichert und kann später im Menü geändert werden.</p>
+    <div class="picks" id="picks"></div>
+    <div class="dbar" id="pBar"><div></div><div><button class="b2" id="pCancel">Abbrechen</button></div></div>
   </div>
 </div>
 
@@ -181,15 +201,102 @@ const DEFAULTS = [
   {id:'hl', name:'HL', products: P('FinPunsch=7.5|Lumikki=7.5|Trollentrunk=7.5|Bärenkuss=8.5|Gin n Juice=10.5|Nordlicht=9|Schoko Minttu=9|Schoko Salmi=9|Heiße Schokolade ohne=7|Rentierblut=5.5|Bier mit Flasche=4.5|Heiße Schokolade mit SAHNE=7.5|Sakmiakki 4cl=5|Finlandia Vodka 2cl=4|Minttu 2cl=4|Heisser Beerensaft=6.5|Heisser Apfel=6|Tee=6|Elchburger=12.5|Schuss=1.5'),
     pfand: P('Tasse=3|Bierglas/Longdrink=2|Shot/Flasche/ExtraEuro=1')}
 ];
-// Icon passend zum Produktnamen (Reihenfolge zählt: erster Treffer gewinnt)
-const ICONS = [
-  [/suppe/, '🍲'], [/burger/, '🍔'], [/rolle\b|wrap/, '🌯'], [/waffel/, '🧇'], [/kaffee/, '☕'],
-  [/schoko/, '🍫'], [/\btee\b/, '🍵'], [/kinderpunsch|kipu|apfel/, '🍎'], [/beer/, '🫐'],
-  [/bier/, '🍺'], [/\bgin\b/, '🍸'], [/sahne/, '🥛'],
-  [/schuss|shot|vodka|minttu|sakmiakki|salmi|\d\s*cl\b/, '🥃'],
-  [/glög|punsch|wein|snövit|lumikki|troll|bärenkuss|rentier|nordlicht/, '🍷']
+// ---- Icons: eigene SVG-Zeichnungen (40×40). Grundform ist die Glühweintasse,
+// Farbe = Getränk, Motiv = Erkennungszeichen.
+const K = '#1d1a17', W = '#fff';
+const STEAM = '<path d="M14.5 8.8c-1.2-1.3 1.2-2.5 0-4.2M19 8.8c-1.2-1.3 1.2-2.5 0-4.2M23.5 8.8c-1.2-1.3 1.2-2.5 0-4.2" stroke-width="1.4" opacity=".55"/>';
+const mug = (c, top, motif = '', o = {}) => (o.steam === false ? '' : STEAM) + (o.pre || '') +
+  '<path d="M28 17.5h2a4.5 4.5 0 0 1 0 9h-2" stroke-width="2.6"/>' +
+  `<path d="M9 13v16a6 6 0 0 0 6 6h7a6 6 0 0 0 6-6V13" fill="${c}"/>` +
+  `<ellipse cx="18.5" cy="13" rx="9.5" ry="2.6" fill="${top}"/>` + motif + (o.post || '');
+const STAR = 'M18.5 19L19.27 22.15L22.04 20.46L20.35 23.23L23.5 24L20.35 24.77L22.04 27.54L19.27 25.85L18.5 29L17.73 25.85L14.96 27.54L16.65 24.77L13.5 24L16.65 23.23L14.96 20.46L17.73 22.15Z';
+const star = (s = 1) => `<path d="${STAR}" fill="#e8b53e" stroke-width="${1/s}" transform="translate(18.5 24) scale(${s}) translate(-18.5 -24)"/>`;
+const flake = (x, y, r, c, w = 1.6) => { const a = r*.866, b = r/2;
+  return `<path d="M${x} ${y-r}v${2*r}M${x-a} ${y-b}l${2*a} ${r}M${x-a} ${y+b}l${2*a} ${-r}" stroke="${c}" stroke-width="${w}"/>`; };
+const LEAF = (y = 28) => `<path d="M14 ${y}c0-5 3.5-8.5 9-8.5 0 5.5-3.5 8.5-9 8.5z" fill="#4cb36b" stroke-width="1"/><path d="M14 ${y}l6-5.5" stroke="${W}" stroke-width="1"/>`;
+const RIM_BERRIES = '<circle cx="24.5" cy="11" r="2.5" fill="#3d4fa6" stroke-width="1.2"/><circle cx="28" cy="12.3" r="2.5" fill="#3d4fa6" stroke-width="1.2"/><circle cx="26.6" cy="8.6" r="2.3" fill="#4a5fbd" stroke-width="1.2"/>';
+const CHOC = `<rect x="14" y="20" width="9" height="9" rx="1" fill="#7d4a2c" stroke="#e9c9a8" stroke-width="1"/><path d="M18.5 20v9M14 24.5h9" stroke="#e9c9a8" stroke-width="1"/>`;
+const CREAM = '<path d="M9.3 13.2c-1.6-2.8.8-5.4 3.6-4.6.3-2.6 3.2-3.8 5.6-2.4 2.2-1.2 5 .1 5.4 2.6 2.8-.6 5.2 2 3.8 4.6z" fill="#fff"/><circle cx="15" cy="10" r=".7" fill="#7a4a2e" stroke="none"/><circle cx="19.5" cy="8.5" r=".7" fill="#7a4a2e" stroke="none"/><circle cx="23" cy="10.5" r=".7" fill="#7a4a2e" stroke="none"/>';
+const RHOMB = (x, y, s, f, c) => `<path d="M${x} ${y-s}l${s} ${s}-${s} ${s}-${s}-${s}z" fill="${f}" stroke="${c}" stroke-width="1.2"/>`;
+const glass = (d, liquid, lc, extra = '') => `<path d="${d}" fill="#fff" stroke="none"/><path d="${liquid}" fill="${lc}" stroke="none"/>${extra}<path d="${d}"/>`;
+const TALL = 'M12.5 10h13l-1.6 24.5h-9.8z', TALL_L = 'M12.85 15h12.3l-1.25 19.5h-9.8z';
+const SHORT = 'M13 18h12l-1.4 16h-9.2z', SHORT_L = 'M13.3 22h11.4l-1.1 12h-9.2z';
+const ANTLERS = c => `<path d="M13 13V8.5M13 10.5l-2.5-2.5M13 11.8l-2.8-.6M25 13V8.5M25 10.5l2.5-2.5M25 11.8l2.8-.6" stroke="${c}" stroke-width="1.8"/>`;
+const burger = (patty, topper) => topper +
+  '<path d="M8 21c0-6 5-9 11-9s11 3 11 9z" fill="#d9913c"/>' +
+  '<path d="M14 16.5l1 .4M19 14.8l1 .3M23.5 16.8l1-.3M17 18.8l1 .2M21.5 19.2h1" stroke="#fff3d6" stroke-width="1.4"/>' +
+  '<path d="M8 23.5c2 1.5 3-1 5 .5s3-1 5 .5 3-1 5 .5 3-1 5 0" stroke="#4c9a3a" stroke-width="2.2"/>' +
+  `<rect x="8.5" y="25" width="21" height="3.6" rx="1.5" fill="${patty}"/>` +
+  '<path d="M8.5 29.5h21V31a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3z" fill="#d9913c"/>';
+const roll = (body, inner, extra = '') => `<g transform="rotate(-25 19 20)"><rect x="5" y="14" width="24" height="12" rx="6" fill="${body}"/>` +
+  `<path d="M12 14.5c-1 3.5-1 7.5 0 11" stroke-width="1"/>${extra}<ellipse cx="29" cy="20" rx="4" ry="6" fill="#f7e8c6"/>${inner}</g>`;
+
+const ICON = {
+  glogg:   mug('#a51d2d', '#c22a3a', star()),
+  finpunsch: mug('#b4322a', '#cf4a2f', '<path d="M13.5 21c2.5 1 7.5 1 10 0M13.5 25.5c2.5 1 7.5 1 10 0" stroke="#f5c06a" stroke-width="1.6"/>', {post:
+    '<circle cx="27.5" cy="11.5" r="4.6" fill="#f08a1c"/><circle cx="27.5" cy="11.5" r="3.2" fill="#ffd27a" stroke="none"/><path d="M27.5 8.3v6.4M24.3 11.5h6.4M25.2 9.2l4.6 4.6M29.8 9.2l-4.6 4.6" stroke="#f08a1c" stroke-width="1"/>'}),
+  snow:    mug('#f2d58a', '#f8e4a8', flake(18.5, 24, 5, '#2f6fa3', 1.8)),
+  bbglogi: mug('#4a2466', '#5e2f80', star(.75), {post: RIM_BERRIES}),
+  berry:   mug('#6a3f9c', '#7d4fb3', '<circle cx="15.5" cy="22" r="3" fill="#4a5fbd" stroke="#fff" stroke-width="1.2"/><circle cx="21.5" cy="22" r="3" fill="#4a5fbd" stroke="#fff" stroke-width="1.2"/><circle cx="18.5" cy="27.2" r="3" fill="#4a5fbd" stroke="#fff" stroke-width="1.2"/>'),
+  kipu:    mug('#e0482f', '#f06a3e', '<circle cx="15.5" cy="22.5" r="1.2" fill="#fff" stroke="none"/><circle cx="21.5" cy="22.5" r="1.2" fill="#fff" stroke="none"/><path d="M14.8 25.8c2 2.2 5.4 2.2 7.4 0" stroke="#fff" stroke-width="1.6"/>'),
+  apple:   mug('#d99a2b', '#e9b04a', '<path d="M18.5 21.5c-1.5-1.2-5-.8-5 2.8 0 3 2.3 5.2 3.6 5.2.6 0 .9-.3 1.4-.3s.8.3 1.4.3c1.3 0 3.6-2.2 3.6-5.2 0-3.6-3.5-4-5-2.8z" fill="#d6262f" stroke="#fff" stroke-width="1"/><path d="M18.5 21.5c0-1.4.6-2.4 1.6-3" stroke="#fff" stroke-width="1.2"/><path d="M19.6 19.5c1.2-.9 2.6-.6 3 0-.8.9-2.1 1-3 0z" fill="#5aa13b" stroke="none"/>'),
+  aurora:  mug('#1d2f5c', '#2b8f87', '<path d="M11 21c3-2.5 5 1 8-1.5s5-1 8-2" stroke="#4fe0a0" stroke-width="2"/><path d="M11 25c3-2.5 5 1 8-1.5s5-1 8-2" stroke="#b98cf0" stroke-width="2"/><circle cx="15" cy="30" r=".9" fill="#fff" stroke="none"/><circle cx="22.5" cy="29" r=".7" fill="#fff" stroke="none"/>'),
+  troll:   mug('#7a1f3d', '#9b2d50', '<path d="M18.5 19l4 5h-2.2l3 4h-9.6l3-4h-2.2z" fill="#fff" stroke="none"/><path d="M18.5 28v2.5" stroke="#fff" stroke-width="1.6"/>'),
+  bear:    mug('#8b2c3a', '#a63848', '<path d="M18.5 29c-3.6-2.5-5.5-4.6-5.5-6.8a2.7 2.7 0 0 1 5.5-.9 2.7 2.7 0 0 1 5.5.9c0 2.2-1.9 4.3-5.5 6.8z" fill="#f2738f" stroke="#fff" stroke-width="1.2"/>', {steam: false, pre:
+    '<circle cx="11.5" cy="11" r="3" fill="#8a5a3b"/><circle cx="25.5" cy="11" r="3" fill="#8a5a3b"/><circle cx="11.5" cy="10.5" r="1.3" fill="#d9a77a" stroke="none"/><circle cx="25.5" cy="10.5" r="1.3" fill="#d9a77a" stroke="none"/>'}),
+  reindeer: mug('#6e0f1c', '#8e1b2a', '<path d="M18.5 19.5c2.5 3.2 3.8 5.2 3.8 6.8a3.8 3.8 0 0 1-7.6 0c0-1.6 1.3-3.6 3.8-6.8z" fill="#fff" stroke="none"/>', {steam: false, pre:
+    '<path d="M12.5 12V4.5M12.5 8l-3-3M12.5 10l-3.4-.8M24.5 12V4.5M24.5 8l3-3M24.5 10l3.4-.8" stroke="#8a5a3b" stroke-width="2"/>'}),
+  choc:    mug('#5b3421', '#7a4a2e', CHOC),
+  chocCream: mug('#5b3421', '#7a4a2e', CHOC, {steam: false, post: CREAM}),
+  chocMint:  mug('#5b3421', '#7a4a2e', LEAF()),
+  chocSalmi: mug('#5b3421', '#7a4a2e', RHOMB(18.5, 24, 4.8, '#111', W)),
+  mug:     mug('#a51d2d', '#c22a3a'),
+  tea: '<path d="M14 13c-1-1.1 1-2.2 0-3.6M18 13c-1-1.1 1-2.2 0-3.6" stroke-width="1.4" opacity=".55"/>' +
+    '<ellipse cx="18.5" cy="32.5" rx="13" ry="2.4" fill="#fff"/><path d="M27.5 20h1.2a3.2 3.2 0 0 1 0 6.4h-2" stroke-width="2.4"/>' +
+    '<path d="M10 18v4a8.5 8.5 0 0 0 17 0v-4" fill="#fff"/><ellipse cx="18.5" cy="18" rx="8.5" ry="2.2" fill="#b8701f"/>' +
+    '<path d="M22 17.5c1-3 2-5.5 3.2-8" stroke-width="1"/><rect x="23.3" y="4" width="5" height="5.5" rx="1" fill="#5c9e3d" stroke-width="1.2"/>',
+  coffee: '<path d="M16 7c-1-1.1 1-2.2 0-3.6M21 7c-1-1.1 1-2.2 0-3.6" stroke-width="1.4" opacity=".55"/>' +
+    '<path d="M11 14.5h16l-2 20.5H13z" fill="#fff"/><path d="M11.8 21h14.4l-.7 7.5H12.5z" fill="#9a6440"/>' +
+    '<path d="M11.5 11.5l1-3h13l1 3z" fill="#4a3022"/><rect x="9.5" y="11.5" width="19" height="3" rx="1.5" fill="#4a3022"/>',
+  beer: '<path d="M16 5h5v5c0 1.5 3.5 3 3.5 7v16a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V17c0-4 3.5-5.5 3.5-7z" fill="#7a5320"/>' +
+    '<rect x="12.5" y="20" width="12" height="8" fill="#f2e3c0"/><path d="M15.5 24h6" stroke="#b81f2d" stroke-width="1.6"/><rect x="15.5" y="3" width="6" height="2.6" rx=".8" fill="#e8b53e"/>',
+  gin: glass('M12 8h14l-1.2 27h-11.6z', 'M12.3 14h13.4l-1 21h-11.4z', '#f7a24b',
+      '<rect x="14.5" y="16.5" width="5" height="5" rx="1" fill="#fff" fill-opacity=".8" stroke-width="1" transform="rotate(-12 17 19)"/><rect x="19.5" y="20" width="5" height="5" rx="1" fill="#fff" fill-opacity=".8" stroke-width="1" transform="rotate(10 22 22.5)"/><path d="M21.5 3.5l-1.8 14" stroke="#b81f2d" stroke-width="2"/>') +
+    '<circle cx="25.5" cy="9" r="3.6" fill="#f4d03f"/><circle cx="25.5" cy="9" r="2.4" fill="#fbe98a" stroke="none"/><path d="M25.5 6.6v4.8M23.1 9h4.8" stroke="#f4d03f" stroke-width=".9"/>',
+  sak:    glass(TALL, TALL_L, '#141414', RHOMB(19, 25, 3.2, 'none', W)),
+  vodka:  glass(SHORT, SHORT_L, '#dcecf6') + flake(19, 10, 4.5, '#3a78b5', 1.6),
+  minttu: glass(SHORT, SHORT_L, '#39a862') + LEAF(15),
+  schuss: glass(SHORT, SHORT_L, '#c47a2a') + '<path d="M19 5v8M15 9h8" stroke="#b81f2d" stroke-width="2.6"/>',
+  cream: '<ellipse cx="19" cy="31" rx="12" ry="2.4" fill="#f0e8db"/>' +
+    '<path d="M9 30c-1.5-3 1-5.5 4-5-.5-3 2.5-5.5 5.5-4.5.5-3.5 4.5-4 6-1 3 .3 4 3.5 2 5.5 3 .5 3.5 4 1.5 5z" fill="#fff"/>' +
+    '<path d="M13 25.5c2 1 6 1 9-.5M17 21c1.5.8 4 .8 6-.2" stroke-width="1"/>',
+  burger:  burger('#5a3320', ANTLERS('#6b4a2e')),
+  vburger: burger('#5f9a3c', '<path d="M19 12.5c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5z" fill="#5aa13b"/><path d="M19 12.5l4-3.5" stroke-width="1"/>'),
+  soup: '<path d="M14 15c-1-1.1 1-2.2 0-3.6M19 14c-1-1.1 1-2.2 0-3.6M24 15c-1-1.1 1-2.2 0-3.6" stroke-width="1.4" opacity=".55"/>' +
+    '<path d="M6 20c0 7.5 5.8 13 13 13s13-5.5 13-13" fill="#fff"/><ellipse cx="19" cy="20" rx="13" ry="3" fill="#f3a46c"/>' +
+    '<rect x="12.5" y="19" width="3.2" height="2" rx=".6" fill="#e0603f" stroke="none"/><rect x="20" y="18.4" width="3.2" height="2" rx=".6" fill="#e0603f" stroke="none"/><circle cx="17.8" cy="21" r=".9" fill="#5aa13b" stroke="none"/><circle cx="25" cy="20.6" r=".8" fill="#5aa13b" stroke="none"/>' +
+    '<path d="M13.5 26.5c2-2 5-2 7 0-2 2-5 2-7 0z" fill="#f08a6b" stroke="none"/><path d="M20.5 26.5l3-2v4z" fill="#f08a6b" stroke="none"/>',
+  salmonroll: roll('#e8c88e', '<ellipse cx="29" cy="20" rx="2.6" ry="4.2" fill="#f28a6a" stroke="none"/><ellipse cx="29.4" cy="18.6" rx="1" ry="1.5" fill="#5aa13b" stroke="none"/>'),
+  polarroll:  roll('#f1e2c4', '<ellipse cx="29" cy="20" rx="2.6" ry="4.2" fill="#7cc35a" stroke="none"/><ellipse cx="29" cy="20" rx="1.4" ry="2.4" fill="#fff" stroke="none"/>',
+    '<g fill="#b88a52" stroke="none"><circle cx="9.5" cy="18" r=".8"/><circle cx="15" cy="22.5" r=".8"/><circle cx="18" cy="17.5" r=".8"/><circle cx="22.5" cy="22" r=".8"/><circle cx="8.5" cy="22.5" r=".8"/></g>'),
+  waffle: '<path d="M19 33c-8-5.5-12-10-12-15a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9.5-12 15z" fill="#e2a74f"/>' +
+    '<g fill="#c47f2c" stroke="none">' + [[19,18],[11,22],[15,22],[19,22],[23,22],[27,22],[11,18],[15,18],[23,18],[27,18],[15,26],[19,26],[23,26],[19,30]]
+      .map(([x,y]) => `<rect x="${x-1.2}" y="${y-1.2}" width="2.4" height="2.4" rx=".4"/>`).join('') + '</g>'
+};
+// Produktname → Icon (erster Treffer gewinnt, deshalb Spezielles vor Allgemeinem)
+const MATCH = [
+  [/suppe/, 'soup'], [/grönsak|veggie|gemüse/, 'vburger'], [/burger/, 'burger'],
+  [/lachsrolle/, 'salmonroll'], [/rolle\b/, 'polarroll'], [/waffel/, 'waffle'], [/kaffee/, 'coffee'],
+  [/schoko.*minttu/, 'chocMint'], [/schoko.*salmi/, 'chocSalmi'], [/schoko.*sahne/, 'chocCream'], [/schoko/, 'choc'],
+  [/sakmiakki|salmiak/, 'sak'], [/vodka/, 'vodka'], [/minttu/, 'minttu'], [/schuss/, 'schuss'],
+  [/\bgin\b/, 'gin'], [/bier/, 'beer'], [/sahne/, 'cream'], [/\btee\b/, 'tea'],
+  [/kinderpunsch/, 'kipu'], [/kipu|apfel/, 'apple'],
+  [/blaubeer.*glög|glög.*blaubeer/, 'bbglogi'], [/blaubeer|beere/, 'berry'],
+  [/snövit|lumikki|weiß/, 'snow'], [/punsch/, 'finpunsch'], [/troll/, 'troll'], [/bär/, 'bear'],
+  [/rentier/, 'reindeer'], [/nordlicht/, 'aurora'], [/glög|glüh|wein/, 'glogg']
 ];
-const icon = n => { const s = n.toLowerCase(); for (const [re, ic] of ICONS) if (re.test(s)) return ic; return '🎄'; };
+const iconKey = n => { const s = n.toLowerCase(); for (const [re, k] of MATCH) if (re.test(s)) return k; return 'mug'; };
+const icon = n => `<svg class="ic" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="${K}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[iconKey(n)]}</svg>`;
 const clone = o =>JSON.parse(JSON.stringify(o));
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -200,8 +307,8 @@ const parse = s => { const v = parseFloat(String(s).trim().replace(/\s|€/g,'')
 let stands;
 try { stands = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
 if (!Array.isArray(stands) || stands.length !== DEFAULTS.length) stands = clone(DEFAULTS);
-let cur = 0;
-try { const i = DEFAULTS.findIndex(s => s.id === localStorage.getItem(KEY_ST)); if (i >= 0) cur = i; } catch(e) {}
+let cur = 0, chosen = false;
+try { const i = DEFAULTS.findIndex(s => s.id === localStorage.getItem(KEY_ST)); if (i >= 0) { cur = i; chosen = true; } } catch(e) {}
 const st = () => stands[cur];
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(stands)); localStorage.setItem(KEY_ST, st().id); } catch(e) {} };
 
@@ -218,12 +325,12 @@ function sums(){
 }
 
 function renderStands(){
-  $('stands').innerHTML = stands.map((s,i) => `<button role="tab" aria-selected="${i===cur}" class="${i===cur?'on':''}" data-st="${i}">${esc(s.name)}</button>`).join('');
+  $('standl').innerHTML = `Standort <strong>${esc(st().name)}</strong>`;
 }
 function renderGrid(){
   const s = st();
   $('grid').innerHTML = s.products.map((x,i) => `<button class="tile" data-id="${i}">
-    <span class="n"></span><b>${esc(x.n)}</b><span class="ft"><span class="p">${eur(x.p)}</span><span class="ic" aria-hidden="true">${icon(x.n)}</span></span></button>`).join('');
+    <span class="n"></span><b>${esc(x.n)}</b><span class="ft"><span class="p">${eur(x.p)}</span>${icon(x.n)}</span></button>`).join('');
   $('ret').innerHTML = s.pfand.length ? s.pfand.map((x,i) => `<div class="pf">
       <button class="retb" data-c="${i}"><small>Pfand zurück · ${esc(x.n)}</small>− ${eur(x.p)}</button>
       <button class="plusb" data-cp="${i}" aria-label="Pfand ${esc(x.n)} dazurechnen">+ ${num(x.p)}<small>dazu</small></button>
@@ -236,7 +343,7 @@ function render(){
   document.querySelectorAll('.tile').forEach(el => el.querySelector('.n').textContent = order[el.dataset.id] || '');
   let h = '';
   s.products.forEach((x,i) => { const q = order[i]; if (!q) return;
-    h += `<div class="line"><span><span class="nm"><span class="ic" aria-hidden="true">${icon(x.n)}</span>${q}× ${esc(x.n)}</span><span class="sub">je ${num(x.p)}</span></span>
+    h += `<div class="line"><span><span class="nm">${icon(x.n)}${q}× ${esc(x.n)}</span><span class="sub">je ${num(x.p)}</span></span>
       <span class="amt">${eur(q*x.p)}</span>
       <span class="qty"><button data-m="${i}" aria-label="weniger">−</button><button data-pl="${i}" aria-label="mehr">+</button></span></div>`; });
   s.pfand.forEach((x,i) => { const q = plus[i]; if (!q) return;
@@ -272,8 +379,7 @@ function change(fn){ snap(); fn(); if (given != null && given < sums().total) gi
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.closest('.dlg')) return;
   const d = b.dataset;
-  if (d.st != null){ if (+d.st === cur) return; cur = +d.st; clearOrder(); hist = []; store(); renderStands(); renderGrid(); render(); }
-  else if (d.id != null) change(() => inc(order, d.id));
+  if (d.id != null) change(() => inc(order, d.id));
   else if (d.pl != null) change(() => inc(order, d.pl));
   else if (d.m != null) change(() => dec(order, d.m));
   else if (d.c != null) change(() => inc(back, d.c));
@@ -283,7 +389,8 @@ document.addEventListener('click', e => {
   else if (d.g != null){ snap(); given = +d.g; render(); }
 });
 $('undo').onclick = () => { const s = hist.pop(); if (!s) return; ({order, back, plus, given} = JSON.parse(s)); render(); };
-$('next').onclick = () => { if (!Object.keys(order).length && !Object.keys(back).length && !Object.keys(plus).length) return; snap(); clearOrder(); render(); };
+const empty = () => !Object.keys(order).length && !Object.keys(back).length && !Object.keys(plus).length;
+$('next').onclick = () => { if (updReady) return location.reload(); if (empty()) return; snap(); clearOrder(); render(); };
 
 // ---- Einstellungen (für den gewählten Stand)
 let dP = [], dF = [];
@@ -302,7 +409,8 @@ const draw = () => {
 function openSet(src){
   dP = src.products.map(x => ({n:x.n, ps:num(x.p)}));
   dF = src.pfand.map(x => ({n:x.n, ps:num(x.p)}));
-  $('dSub').textContent = 'Stand ' + st().name + '. Wird auf diesem Gerät gespeichert.';
+  $('curSt').textContent = 'Aktuell: ' + st().name;
+  $('dSub').textContent = 'Für Standort ' + st().name + '. Wird auf diesem Gerät gespeichert.';
   $('warn').textContent = ''; draw(); $('ov').classList.add('open');
 }
 $('openSet').onclick = () => openSet(st());
@@ -327,11 +435,48 @@ $('save').onclick = () => {
   $('ov').classList.remove('open'); renderGrid(); render();
 };
 
+// ---- Standort-Auswahl (beim ersten Öffnen und über das Menü)
+function openPick(first){
+  $('pT').textContent = first ? 'Willkommen! Welcher Standort?' : 'Standort wechseln';
+  $('pSub').textContent = first ? 'Wird auf diesem Gerät gespeichert und kann später im Menü geändert werden.'
+    : 'Die aktuelle Bestellung wird dabei geleert. Eigene Preise bleiben pro Standort gespeichert.';
+  $('picks').innerHTML = stands.map((s,i) => `<button data-pick="${i}" class="${chosen && i===cur?'on':''}">${esc(s.name)}</button>`).join('');
+  $('pBar').style.display = first ? 'none' : '';
+  $('pick').classList.add('open');
+}
+$('picks').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return;
+  const i = +b.dataset.pick;
+  if (i !== cur){ cur = i; clearOrder(); hist = []; }
+  chosen = true; store();
+  $('pick').classList.remove('open'); $('ov').classList.remove('open');
+  renderStands(); renderGrid(); render(); });
+$('pCancel').onclick = () => $('pick').classList.remove('open');
+$('chgSt').onclick = () => openPick(false);
+
 renderStands(); renderGrid(); render();
+if (!chosen) openPick(true);
 
 const wake = () => { try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(()=>{}); } catch(e) {} };
 wake(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
-try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e) {}
+// ---- Offline-App & automatische Updates
+// Neue Version wird sofort geladen, wenn keine Bestellung offen ist, sonst nach „Neue Bestellung“.
+let updReady = false;
+function applyUpdate(){
+  if (empty() && !$('ov').classList.contains('open') && !$('pick').classList.contains('open')) return location.reload();
+  updReady = true; $('upd').hidden = false;
+}
+$('updNow').onclick = () => location.reload();
+try { if ('serviceWorker' in navigator && isSecureContext) {
+  const sw = navigator.serviceWorker, hadCtrl = !!sw.controller;
+  sw.register('sw.js', {updateViaCache: 'none'}).then(reg => {
+    const check = () => { if (!navigator.onLine) return; reg.update().catch(()=>{}); sw.controller && sw.controller.postMessage('check'); };
+    window.addEventListener('online', check);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+    setInterval(check, 10*60*1000);
+  }).catch(()=>{});
+  sw.addEventListener('message', e => { if (e.data && e.data.type === 'updated') applyUpdate(); });
+  sw.addEventListener('controllerchange', () => { if (hadCtrl) applyUpdate(); });
+} } catch(e) {}
 }
 </script>
 </body>
