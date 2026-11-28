@@ -238,6 +238,14 @@ const burger = (patty, topper) => topper +
 const roll = (body, inner, extra = '') => `<g transform="rotate(-25 19 20)"><rect x="5" y="14" width="24" height="12" rx="6" fill="${body}"/>` +
   `<path d="M12 14.5c-1 3.5-1 7.5 0 11" stroke-width="1"/>${extra}<ellipse cx="29" cy="20" rx="4" ry="6" fill="#f7e8c6"/>${inner}</g>`;
 
+// Trollkopf: grün, Spitzohren, Haarbüschel, Knollennase, Hauer
+const TROLL = '<path d="M12.8 23.5l-3-2.6.4 4.4zM24.2 23.5l3-2.6-.4 4.4z" fill="#7fa65a" stroke-width="1"/>' +
+  '<ellipse cx="18.5" cy="25.5" rx="5.8" ry="6.2" fill="#8fbf63" stroke-width="1"/>' +
+  '<path d="M18.5 19.5c-.5-1.6-1.8-2.6-3.2-2.8M18.5 19.4c.1-1.7.9-2.8 2.3-3.3M18.5 19.5c1-1.1 2.6-1.5 4-1.1" stroke="#e8823a" stroke-width="1.3"/>' +
+  '<circle cx="16.2" cy="23.6" r="1" fill="' + K + '" stroke="none"/><circle cx="20.8" cy="23.6" r="1" fill="' + K + '" stroke="none"/>' +
+  '<ellipse cx="18.5" cy="26.4" rx="2.1" ry="1.7" fill="#6e9a47" stroke-width="1"/>' +
+  '<path d="M15.6 28.8c1.8 1.4 4 1.4 5.8 0" stroke-width="1"/><path d="M16.4 29.2l.4-1.3.6 1.6M20.6 29.2l-.4-1.3-.6 1.6" fill="#fff" stroke-width=".7"/>';
+
 const ICON = {
   glogg:   mug('#a51d2d', '#c22a3a', star()),
   finpunsch: mug('#b4322a', '#cf4a2f', NUTS_RAISINS),
@@ -247,7 +255,7 @@ const ICON = {
   kipu:    mug('#e0482f', '#f06a3e', '<circle cx="15.5" cy="22.5" r="1.2" fill="#fff" stroke="none"/><circle cx="21.5" cy="22.5" r="1.2" fill="#fff" stroke="none"/><path d="M14.8 25.8c2 2.2 5.4 2.2 7.4 0" stroke="#fff" stroke-width="1.6"/>'),
   apple:   mug('#d99a2b', '#e9b04a', '<path d="M18.5 21.5c-1.5-1.2-5-.8-5 2.8 0 3 2.3 5.2 3.6 5.2.6 0 .9-.3 1.4-.3s.8.3 1.4.3c1.3 0 3.6-2.2 3.6-5.2 0-3.6-3.5-4-5-2.8z" fill="#d6262f" stroke="#fff" stroke-width="1"/><path d="M18.5 21.5c0-1.4.6-2.4 1.6-3" stroke="#fff" stroke-width="1.2"/><path d="M19.6 19.5c1.2-.9 2.6-.6 3 0-.8.9-2.1 1-3 0z" fill="#5aa13b" stroke="none"/>'),
   aurora:  mug('#1d2f5c', '#2b8f87', '<path d="M11 21c3-2.5 5 1 8-1.5s5-1 8-2" stroke="#4fe0a0" stroke-width="2"/><path d="M11 25c3-2.5 5 1 8-1.5s5-1 8-2" stroke="#b98cf0" stroke-width="2"/><circle cx="15" cy="30" r=".9" fill="#fff" stroke="none"/><circle cx="22.5" cy="29" r=".7" fill="#fff" stroke="none"/>'),
-  troll:   mug('#7a1f3d', '#9b2d50', '<path d="M18.5 19l4 5h-2.2l3 4h-9.6l3-4h-2.2z" fill="#fff" stroke="none"/><path d="M18.5 28v2.5" stroke="#fff" stroke-width="1.6"/>'),
+  troll:   mug('#7a1f3d', '#9b2d50', TROLL),
   bear:    mug('#8b2c3a', '#a63848', '<path d="M18.5 29c-3.6-2.5-5.5-4.6-5.5-6.8a2.7 2.7 0 0 1 5.5-.9 2.7 2.7 0 0 1 5.5.9c0 2.2-1.9 4.3-5.5 6.8z" fill="#f2738f" stroke="#fff" stroke-width="1.2"/>', {steam: false, post: ORANGE}),
   reindeer: glass(SHORT, SHORT_L, '#8e1b2a', '<path d="M19 25c1.6 2 2.4 3.3 2.4 4.3a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.3 2.4-4.3z" fill="#fff" stroke="none"/>') +
     '<path d="M14.5 17.5V9M14.5 12.2l-2.8-2.8M14.5 14.5l-3.2-.8M23.5 17.5V9M23.5 12.2l2.8-2.8M23.5 14.5l3.2-.8" stroke="#8a5a3b" stroke-width="2"/>',
