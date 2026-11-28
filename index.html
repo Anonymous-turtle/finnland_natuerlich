@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="theme-color" content="#123326">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kasse">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-512.png">
+<title>Weihnachtsmarkt-Kasse</title>
+<style>
+/*
+VOICE: warm, ruhig, schnell – ein Werkzeug für kalte Finger am Abend
+IDEA: Kassenbon auf dem Holztresen einer Bude
+PICTURE: große Produkt-Tasten links, Papier-Bon mit riesiger Summe rechts
+COLOUR and TYPE: Tannengrün-Grund, Bon-Papier, Glühweinrot, Goldakzent für Pfand; Systemschrift (offline)
+LAYOUT: Tablet quer: Raster | Bon. Hochkant/Telefon: gestapelt
+*/
+:root{color-scheme:dark;--bg:#123326;--bg2:#1a4334;--paper:#fffaf2;--ink:#1d1a17;--mut:#6f665c;--red:#b81f2d;--red2:#951722;--gold:#e8b53e;--line:#e7dfd2}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:16px;min-height:100%;padding:16px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.01em}
+.hr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stands{display:flex;background:var(--bg2);border-radius:12px;padding:4px;gap:4px}
+.stands button{background:transparent;min-height:40px;padding:0 14px;border-radius:9px;font-weight:700;color:#cfe0d6;white-space:nowrap}
+.stands button.on{background:var(--paper);color:var(--ink)}
+.ghost{background:var(--bg2);border-radius:12px;padding:10px 16px;min-height:48px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;padding:14px 14px 12px;min-height:100px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;box-shadow:0 3px 0 #0b2219;transition:transform .06s}
+.tile:active{transform:translateY(2px);box-shadow:0 1px 0 #0b2219}
+.tile b{font-size:17px;line-height:1.2;font-weight:700;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.tile .p{font-size:21px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .n{position:absolute;top:-8px;right:-8px;background:var(--red);color:#fff;font-weight:800;min-width:34px;height:34px;border-radius:17px;display:grid;place-items:center;padding:0 8px;font-size:17px;box-shadow:0 2px 0 var(--red2)}
+.tile .n:empty{display:none}
+h2{font-size:15px;font-weight:600;color:#cfe0d6;margin:22px 0 10px}
+.ret{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.retb{background:var(--gold);color:#2a1d00;border-radius:16px;padding:10px 14px;min-height:64px;font-weight:800;font-size:18px;box-shadow:0 3px 0 #a37a1c;text-align:left}
+.retb small{display:block;font-weight:600;font-size:13px;overflow-wrap:anywhere}
+.retb:active{transform:translateY(2px);box-shadow:0 1px 0 #a37a1c}
+.plusb{background:transparent;border:2px solid var(--gold);color:var(--gold);border-radius:16px;min-width:64px;padding:0 10px;font-weight:800;font-size:15px;line-height:1.1}
+.plusb small{display:block;font-size:12px;font-weight:600}
+.plusb:active{background:rgba(232,181,62,.15)}
+.empty-hint{color:#cfe0d6;font-size:14px}
+/* Bon */
+.bon{background:var(--paper);color:var(--ink);border-radius:18px;display:flex;flex-direction:column;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:hidden}
+.bonh{padding:12px 16px 0;font-weight:700;color:var(--mut);font-size:14px}
+.lines{flex:1;overflow-y:auto;padding:4px 16px 8px;min-height:80px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.line .nm{font-weight:600}
+.line .sub{display:block;color:var(--mut);font-size:13px}
+.line .amt{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;text-align:right}
+.line.minus .amt{color:var(--red)}
+.qty{display:flex;gap:6px}
+.qty button{width:44px;height:44px;border-radius:12px;background:#f0e8db;font-size:22px;font-weight:700;color:var(--ink)}
+.none{color:var(--mut);text-align:center;padding:28px 8px}
+.sum{padding:12px 16px 4px;border-top:2px solid var(--ink)}
+.row{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 4px}
+.total span{font-size:17px;font-weight:700}
+.total strong{font-size:clamp(40px,6vw,56px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total.neg strong{color:var(--red)}
+.pay{padding:4px 16px 8px}
+.notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.notes button{height:48px;border-radius:12px;background:#f0e8db;color:var(--ink);font-weight:700;font-size:16px}
+.notes button.on{background:var(--ink);color:var(--paper)}
+.change{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-weight:700;min-height:34px}
+.change strong{font-size:28px;font-variant-numeric:tabular-nums;color:#1b6b45}
+.acts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:8px 16px 16px}
+.undo{background:#f0e8db;color:var(--ink);border-radius:14px;min-height:60px;padding:0 18px;font-weight:700}
+.undo:disabled{opacity:.4}
+.next{background:var(--red);color:#fff;border-radius:14px;min-height:60px;font-weight:800;font-size:19px;box-shadow:0 3px 0 var(--red2)}
+.next:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red2)}
+.foot{color:#8fb3a1;font-size:13px;margin-top:18px}
+/* Einstellungen */
+.ov{position:fixed;inset:0;background:rgba(5,15,10,.7);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;z-index:10}
+.ov.open{display:flex}
+.dlg{background:var(--paper);color:var(--ink);border-radius:18px;width:min(640px,100%);padding:20px}
+.dlg h3{margin:0 0 4px;font-size:22px}
+.dlg h4{margin:20px 0 8px;font-size:17px}
+.dlg p{margin:0 0 14px;color:var(--mut);font-size:14px}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px;align-items:end;margin-bottom:8px}
+.ed label{font-size:13px;color:var(--mut);display:block;margin-bottom:2px}
+.ed input{width:100%;height:46px;border:1.5px solid #d8cdbc;border-radius:10px;padding:0 10px;font:inherit;font-size:16px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+.ed input.num{text-align:right}
+.del{height:46px;border-radius:10px;background:#f6dcdc;color:var(--red);font-size:22px;font-weight:700}
+.dbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:18px}
+.dbar div{display:flex;gap:8px;flex-wrap:wrap}
+.b2{background:#f0e8db;color:var(--ink);border-radius:12px;min-height:48px;padding:0 16px;font-weight:700}
+.b1{background:var(--red);color:#fff;border-radius:12px;min-height:48px;padding:0 22px;font-weight:800}
+.warn{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+@media(max-width:820px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .bon{position:static;max-height:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+}
+@media(max-width:520px){
+  .ed{grid-template-columns:minmax(0,1fr) 92px 44px}
+  .notes button{font-size:14px}
+  .stands button{padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){.tile,.retb,.next{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <main>
+    <header>
+      <h1>Weihnachtsmarkt-Kasse</h1>
+      <div class="hr">
+        <div class="stands" id="stands" role="tablist" aria-label="Stand"></div>
+        <button class="ghost" id="openSet">Produkte &amp; Preise</button>
+      </div>
+    </header>
+    <div class="grid" id="grid"></div>
+    <h2>Pfand</h2>
+    <div class="ret" id="ret"></div>
+    <p class="foot">Alle Preise inkl. Pfand. Rückgabe mit der goldenen Taste, Pfand dazu mit „+“.</p>
+  </main>
+
+  <aside class="bon" aria-label="Bestellung">
+    <div class="bonh" id="bonh"></div>
+    <div class="lines" id="lines"></div>
+    <div class="sum">
+      <div class="row"><span>Artikel</span><span id="sWare"></span></div>
+      <div class="row" id="rPlus"><span>Pfand dazu</span><span id="sPlus"></span></div>
+      <div class="row" id="rBack"><span>Pfand zurück</span><span id="sBack"></span></div>
+      <div class="total" id="tot"><span id="tLbl">Zu zahlen</span><strong id="tVal">0,00 €</strong></div>
+    </div>
+    <div class="pay" id="pay">
+      <div class="notes" id="notes"></div>
+      <div class="change"><span id="cLbl"></span><strong id="cVal"></strong></div>
+    </div>
+    <div class="acts">
+      <button class="undo" id="undo" disabled>↶ Zurück</button>
+      <button class="next" id="next">Neue Bestellung</button>
+    </div>
+  </aside>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dT">
+  <div class="dlg">
+    <h3 id="dT">Produkte &amp; Preise</h3>
+    <p id="dSub"></p>
+    <h4>Produkte</h4>
+    <div id="edP"></div>
+    <button class="b2" id="addP">+ Produkt</button>
+    <h4>Pfand-Arten</h4>
+    <div id="edF"></div>
+    <button class="b2" id="addF">+ Pfand-Art</button>
+    <div class="warn" id="warn"></div>
+    <div class="dbar">
+      <div><button class="b2" id="reset">Originalpreise laden</button></div>
+      <div><button class="b2" id="cancel">Abbrechen</button><button class="b1" id="save">Speichern</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const KEY = 'wm-kasse-staende-v2', KEY_ST = 'wm-kasse-stand';
+// Preise inkl. Pfand – Stand 28.11.2026, übernommen aus myhomeismykassel.pythonanywhere.com
+const P = s => s.split('|').map(x => { const [n, p] = x.split('='); return {n, p: Math.round(parseFloat(p)*100)}; });
+const DEFAULTS = [
+  {id:'swe', name:'SWE KS', products: P('Glögg=7|Snövit=7|Blaubeer-Glögi=7|heiße Blaubeere=6|Kinderpunsch=5.5|Tee=5.5|Nordlicht=8.5|Schoko Minttu=8.5|Heiße Schokolade=6.5|Bier=4.5|Sahne=0.5|Schuss=1.5|Elchburger=12.5|Grönsaksburgere=10.5|Lachssuppe=9.5|Lachsrolle=7|Polarrolle=7'),
+    pfand: P('Tasse=2.5|Longdrink=2|Flasche/Shot/Geschirr=1')},
+  {id:'fin', name:'FIN KS', products: P('FinPunsch=7|Snövit=7|Trollentrunk=7|Bärenkuss=8|Gin & Juice=10.5|Nordlicht=8.5|Schoko Minttu=8.5|Schoko Salmi=8.5|Heiße Schokolade OHNE=6.5|Rentierblut=5.5|Bier=4.5|Heiße Schokolade MIT SAHNE=7|Sakmiakki 4cl=5|Finlandia Vodka 2cl=4|Minttu 2cl=4|Heisse/r Beerensaft/ Blaubeere=6|KiPu/Heisser Apfel=5.5|Tee=5.5|Lapplandwaffel=6|Schuss=1.5|Becher Kaffee=5.5'),
+    pfand: P('Tasse=2.5|Longdrink=2|Flasche/Shot/Geschirr=1')},
+  {id:'hro', name:'HRO', products: P('FinPunsch=7|Lumikki=7|Trollentrunk=7|Bärenkuss=8|Gin n Juice=10.5|Nordlicht=8.5|Schoko Minttu=8.5|Schoko Salmi=8.5|Heiße Schokolade OHNE=6.5|Rentierblut=5.5|Bier=5.5|Heiße Schokolade MIT SAHNE=7|Sakmiakki 4cl=5|Finlandia Vodka 2cl=4|Minttu 2cl=4|Heisser Beerensaft=6|Heisser Apfel=5.5|Tee=5.5|Elchburger=12.5|Schuss=1.5'),
+    pfand: P('Tasse=2.5|Bierglas/Longdrink=2|Shotglas/Flasche=1')},
+  {id:'hl', name:'HL', products: P('FinPunsch=7.5|Lumikki=7.5|Trollentrunk=7.5|Bärenkuss=8.5|Gin n Juice=10.5|Nordlicht=9|Schoko Minttu=9|Schoko Salmi=9|Heiße Schokolade ohne=7|Rentierblut=5.5|Bier mit Flasche=4.5|Heiße Schokolade mit SAHNE=7.5|Sakmiakki 4cl=5|Finlandia Vodka 2cl=4|Minttu 2cl=4|Heisser Beerensaft=6.5|Heisser Apfel=6|Tee=6|Elchburger=12.5|Schuss=1.5'),
+    pfand: P('Tasse=3|Bierglas/Longdrink=2|Shot/Flasche/ExtraEuro=1')}
+];
+const clone = o => JSON.parse(JSON.stringify(o));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = c => (c/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const num = c => (c/100).toFixed(2).replace('.',',');
+const parse = s => { const v = parseFloat(String(s).trim().replace(/\s|€/g,'').replace(',','.')); return isFinite(v) && v >= 0 ? Math.round(v*100) : NaN; };
+
+let stands;
+try { stands = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+if (!Array.isArray(stands) || stands.length !== DEFAULTS.length) stands = clone(DEFAULTS);
+let cur = 0;
+try { const i = DEFAULTS.findIndex(s => s.id === localStorage.getItem(KEY_ST)); if (i >= 0) cur = i; } catch(e) {}
+const st = () => stands[cur];
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(stands)); localStorage.setItem(KEY_ST, st().id); } catch(e) {} };
+
+let order = {}, back = {}, plus = {}, given = null, hist = [];
+const clearOrder = () => { order = {}; back = {}; plus = {}; given = null; };
+const snap = () => { hist.push(JSON.stringify({order, back, plus, given})); if (hist.length > 60) hist.shift(); };
+
+function sums(){
+  const s = st(); let ware = 0, pl = 0, bk = 0;
+  for (const i in order) if (s.products[i]) ware += order[i]*s.products[i].p;
+  for (const i in plus) if (s.pfand[i]) pl += plus[i]*s.pfand[i].p;
+  for (const i in back) if (s.pfand[i]) bk += back[i]*s.pfand[i].p;
+  return {ware, pl, bk, total: ware + pl - bk};
+}
+
+function renderStands(){
+  $('stands').innerHTML = stands.map((s,i) => `<button role="tab" aria-selected="${i===cur}" class="${i===cur?'on':''}" data-st="${i}">${esc(s.name)}</button>`).join('');
+}
+function renderGrid(){
+  const s = st();
+  $('grid').innerHTML = s.products.map((x,i) => `<button class="tile" data-id="${i}">
+    <span class="n"></span><b>${esc(x.n)}</b><span class="p">${eur(x.p)}</span></button>`).join('');
+  $('ret').innerHTML = s.pfand.length ? s.pfand.map((x,i) => `<div class="pf">
+      <button class="retb" data-c="${i}"><small>Pfand zurück · ${esc(x.n)}</small>− ${eur(x.p)}</button>
+      <button class="plusb" data-cp="${i}" aria-label="Pfand ${esc(x.n)} dazurechnen">+ ${num(x.p)}<small>dazu</small></button>
+    </div>`).join('') : '<span class="empty-hint">Keine Pfand-Arten eingetragen.</span>';
+  $('bonh').textContent = 'Stand ' + s.name;
+}
+
+function render(){
+  const s = st(), t = sums();
+  document.querySelectorAll('.tile').forEach(el => el.querySelector('.n').textContent = order[el.dataset.id] || '');
+  let h = '';
+  s.products.forEach((x,i) => { const q = order[i]; if (!q) return;
+    h += `<div class="line"><span><span class="nm">${q}× ${esc(x.n)}</span><span class="sub">je ${num(x.p)}</span></span>
+      <span class="amt">${eur(q*x.p)}</span>
+      <span class="qty"><button data-m="${i}" aria-label="weniger">−</button><button data-pl="${i}" aria-label="mehr">+</button></span></div>`; });
+  s.pfand.forEach((x,i) => { const q = plus[i]; if (!q) return;
+    h += `<div class="line"><span><span class="nm">${q}× Pfand ${esc(x.n)}</span><span class="sub">je ${num(x.p)} dazu</span></span>
+      <span class="amt">${eur(q*x.p)}</span>
+      <span class="qty"><button data-pm="${i}" aria-label="weniger">−</button><button data-cp="${i}" aria-label="mehr">+</button></span></div>`; });
+  s.pfand.forEach((x,i) => { const q = back[i]; if (!q) return;
+    h += `<div class="line minus"><span><span class="nm">${q}× Pfand zurück</span><span class="sub">${esc(x.n)} · je ${num(x.p)}</span></span>
+      <span class="amt">− ${eur(q*x.p)}</span>
+      <span class="qty"><button data-bm="${i}" aria-label="weniger">−</button><button data-c="${i}" aria-label="mehr">+</button></span></div>`; });
+  $('lines').innerHTML = h || '<div class="none">Noch nichts gebucht.<br>Produkt antippen.</div>';
+  $('sWare').textContent = eur(t.ware);
+  $('sPlus').textContent = eur(t.pl); $('rPlus').style.display = t.pl ? '' : 'none';
+  $('sBack').textContent = '− ' + eur(t.bk); $('rBack').style.display = t.bk ? '' : 'none';
+  const neg = t.total < 0;
+  $('tot').classList.toggle('neg', neg);
+  $('tLbl').textContent = neg ? 'Auszahlen' : 'Zu zahlen';
+  $('tVal').textContent = eur(Math.abs(t.total));
+  if (t.total > 0){
+    const opts = [t.total, ...[500,1000,2000,5000,10000].filter(v => v > t.total)].slice(0,5);
+    $('notes').innerHTML = opts.map((v,i) => `<button data-g="${v}" class="${given===v?'on':''}">${i===0 ? 'Passend' : (v/100)+' €'}</button>`).join('');
+    $('pay').style.display = '';
+    if (given != null && given >= t.total){ $('cLbl').textContent = 'Gegeben ' + eur(given) + ' → Rückgeld'; $('cVal').textContent = eur(given - t.total); }
+    else { $('cLbl').textContent = 'Bezahlt mit …'; $('cVal').textContent = ''; }
+  } else $('pay').style.display = 'none';
+  $('undo').disabled = !hist.length;
+}
+
+const inc = (m,k) => m[k] = (m[k]||0) + 1;
+const dec = (m,k) => { if (--m[k] <= 0) delete m[k]; };
+function change(fn){ snap(); fn(); if (given != null && given < sums().total) given = null; render(); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.closest('.dlg')) return;
+  const d = b.dataset;
+  if (d.st != null){ if (+d.st === cur) return; cur = +d.st; clearOrder(); hist = []; store(); renderStands(); renderGrid(); render(); }
+  else if (d.id != null) change(() => inc(order, d.id));
+  else if (d.pl != null) change(() => inc(order, d.pl));
+  else if (d.m != null) change(() => dec(order, d.m));
+  else if (d.c != null) change(() => inc(back, d.c));
+  else if (d.bm != null) change(() => dec(back, d.bm));
+  else if (d.cp != null) change(() => inc(plus, d.cp));
+  else if (d.pm != null) change(() => dec(plus, d.pm));
+  else if (d.g != null){ snap(); given = +d.g; render(); }
+});
+$('undo').onclick = () => { const s = hist.pop(); if (!s) return; ({order, back, plus, given} = JSON.parse(s)); render(); };
+$('next').onclick = () => { if (!Object.keys(order).length && !Object.keys(back).length && !Object.keys(plus).length) return; snap(); clearOrder(); render(); };
+
+// ---- Einstellungen (für den gewählten Stand)
+let dP = [], dF = [];
+const row = (k, i, x, ph) => `<div class="ed">
+  <div><label for="${k}n${i}">${k==='P'?'Produkt':'Pfand-Art'}</label><input id="${k}n${i}" value="${esc(x.n)}" placeholder="${ph}" autocomplete="off"></div>
+  <div><label for="${k}p${i}">${k==='P'?'Preis inkl. Pfand':'Betrag'} €</label><input id="${k}p${i}" class="num" inputmode="decimal" value="${esc(x.ps)}" placeholder="0,00"></div>
+  <button class="del" data-del="${k}${i}" aria-label="Löschen">×</button></div>`;
+const read = () => {
+  dP = dP.map((_,i) => ({n: $('Pn'+i).value, ps: $('Pp'+i).value}));
+  dF = dF.map((_,i) => ({n: $('Fn'+i).value, ps: $('Fp'+i).value}));
+};
+const draw = () => {
+  $('edP').innerHTML = dP.map((x,i) => row('P', i, x, 'z. B. Glögg')).join('');
+  $('edF').innerHTML = dF.map((x,i) => row('F', i, x, 'z. B. Tasse')).join('');
+};
+function openSet(src){
+  dP = src.products.map(x => ({n:x.n, ps:num(x.p)}));
+  dF = src.pfand.map(x => ({n:x.n, ps:num(x.p)}));
+  $('dSub').textContent = 'Stand ' + st().name + '. Wird auf diesem Gerät gespeichert.';
+  $('warn').textContent = ''; draw(); $('ov').classList.add('open');
+}
+$('openSet').onclick = () => openSet(st());
+$('cancel').onclick = () => $('ov').classList.remove('open');
+$('reset').onclick = () => { openSet(DEFAULTS[cur]); $('warn').textContent = 'Originalpreise geladen – zum Übernehmen „Speichern“ tippen.'; };
+$('addP').onclick = () => { read(); dP.push({n:'', ps:''}); draw(); $('Pn'+(dP.length-1)).focus(); };
+$('addF').onclick = () => { read(); dF.push({n:'', ps:''}); draw(); $('Fn'+(dF.length-1)).focus(); };
+$('ov').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; read();
+  const k = b.dataset.del[0], i = +b.dataset.del.slice(1); (k === 'P' ? dP : dF).splice(i, 1); draw(); });
+$('save').onclick = () => {
+  read();
+  const conv = (list, what) => { const out = [];
+    for (const x of list){ const n = x.n.trim(); if (!n && !x.ps.trim()) continue; const p = parse(x.ps);
+      if (!n || isNaN(p)) throw `Bitte bei ${what} „${n || 'ohne Namen'}“ Name und Betrag prüfen (z. B. 4,50).`;
+      out.push({n, p}); } return out; };
+  try {
+    const products = conv(dP, 'Produkt'), pfand = conv(dF, 'Pfand');
+    if (!products.length) throw 'Mindestens ein Produkt eintragen.';
+    st().products = products; st().pfand = pfand;
+  } catch(msg){ $('warn').textContent = msg; return; }
+  store(); clearOrder(); hist = [];
+  $('ov').classList.remove('open'); renderGrid(); render();
+};
+
+renderStands(); renderGrid(); render();
+
+const wake = () => { try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(()=>{}); } catch(e) {} };
+wake(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e) {}
+}
+</script>
+</body>
+</html>
