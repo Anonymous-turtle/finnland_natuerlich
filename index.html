@@ -37,6 +37,9 @@ h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.01em}
 .tile:active{transform:translateY(2px);box-shadow:0 1px 0 #0b2219}
 .tile b{font-size:17px;line-height:1.2;font-weight:700;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 .tile .p{font-size:21px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .ft{display:flex;align-items:flex-end;justify-content:space-between;gap:6px}
+.tile .ic{font-size:30px;line-height:1}
+.line .ic{margin-right:4px}
 .tile .n{position:absolute;top:-8px;right:-8px;background:var(--red);color:#fff;font-weight:800;min-width:34px;height:34px;border-radius:17px;display:grid;place-items:center;padding:0 8px;font-size:17px;box-shadow:0 2px 0 var(--red2)}
 .tile .n:empty{display:none}
 h2{font-size:15px;font-weight:600;color:#cfe0d6;margin:22px 0 10px}
@@ -178,7 +181,16 @@ const DEFAULTS = [
   {id:'hl', name:'HL', products: P('FinPunsch=7.5|Lumikki=7.5|Trollentrunk=7.5|Bärenkuss=8.5|Gin n Juice=10.5|Nordlicht=9|Schoko Minttu=9|Schoko Salmi=9|Heiße Schokolade ohne=7|Rentierblut=5.5|Bier mit Flasche=4.5|Heiße Schokolade mit SAHNE=7.5|Sakmiakki 4cl=5|Finlandia Vodka 2cl=4|Minttu 2cl=4|Heisser Beerensaft=6.5|Heisser Apfel=6|Tee=6|Elchburger=12.5|Schuss=1.5'),
     pfand: P('Tasse=3|Bierglas/Longdrink=2|Shot/Flasche/ExtraEuro=1')}
 ];
-const clone = o => JSON.parse(JSON.stringify(o));
+// Icon passend zum Produktnamen (Reihenfolge zählt: erster Treffer gewinnt)
+const ICONS = [
+  [/suppe/, '🍲'], [/burger/, '🍔'], [/rolle\b|wrap/, '🌯'], [/waffel/, '🧇'], [/kaffee/, '☕'],
+  [/schoko/, '🍫'], [/\btee\b/, '🍵'], [/kinderpunsch|kipu|apfel/, '🍎'], [/beer/, '🫐'],
+  [/bier/, '🍺'], [/\bgin\b/, '🍸'], [/sahne/, '🥛'],
+  [/schuss|shot|vodka|minttu|sakmiakki|salmi|\d\s*cl\b/, '🥃'],
+  [/glög|punsch|wein|snövit|lumikki|troll|bärenkuss|rentier|nordlicht/, '🍷']
+];
+const icon = n => { const s = n.toLowerCase(); for (const [re, ic] of ICONS) if (re.test(s)) return ic; return '🎄'; };
+const clone = o =>JSON.parse(JSON.stringify(o));
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur = c => (c/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
@@ -211,7 +223,7 @@ function renderStands(){
 function renderGrid(){
   const s = st();
   $('grid').innerHTML = s.products.map((x,i) => `<button class="tile" data-id="${i}">
-    <span class="n"></span><b>${esc(x.n)}</b><span class="p">${eur(x.p)}</span></button>`).join('');
+    <span class="n"></span><b>${esc(x.n)}</b><span class="ft"><span class="p">${eur(x.p)}</span><span class="ic" aria-hidden="true">${icon(x.n)}</span></span></button>`).join('');
   $('ret').innerHTML = s.pfand.length ? s.pfand.map((x,i) => `<div class="pf">
       <button class="retb" data-c="${i}"><small>Pfand zurück · ${esc(x.n)}</small>− ${eur(x.p)}</button>
       <button class="plusb" data-cp="${i}" aria-label="Pfand ${esc(x.n)} dazurechnen">+ ${num(x.p)}<small>dazu</small></button>
@@ -224,7 +236,7 @@ function render(){
   document.querySelectorAll('.tile').forEach(el => el.querySelector('.n').textContent = order[el.dataset.id] || '');
   let h = '';
   s.products.forEach((x,i) => { const q = order[i]; if (!q) return;
-    h += `<div class="line"><span><span class="nm">${q}× ${esc(x.n)}</span><span class="sub">je ${num(x.p)}</span></span>
+    h += `<div class="line"><span><span class="nm"><span class="ic" aria-hidden="true">${icon(x.n)}</span>${q}× ${esc(x.n)}</span><span class="sub">je ${num(x.p)}</span></span>
       <span class="amt">${eur(q*x.p)}</span>
       <span class="qty"><button data-m="${i}" aria-label="weniger">−</button><button data-pl="${i}" aria-label="mehr">+</button></span></div>`; });
   s.pfand.forEach((x,i) => { const q = plus[i]; if (!q) return;
