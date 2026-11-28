@@ -471,7 +471,13 @@ wake(); document.addEventListener('visibilitychange', () => { if (document.visib
 // Neue Version wird sofort geladen, wenn keine Bestellung offen ist, sonst nach „Neue Bestellung“.
 let updReady = false;
 function applyUpdate(){
-  if (empty() && !$('ov').classList.contains('open') && !$('pick').classList.contains('open')) return location.reload();
+  // Schutz gegen Neulade-Schleife: höchstens einmal pro Minute automatisch neu laden
+  let last = 0; try { last = +sessionStorage.getItem('wmAutoReload') || 0; } catch(e) {}
+  const free = Date.now() - last > 60000;
+  if (free && empty() && !$('ov').classList.contains('open') && !$('pick').classList.contains('open')) {
+    try { sessionStorage.setItem('wmAutoReload', Date.now()); } catch(e) {}
+    return location.reload();
+  }
   updReady = true; $('upd').hidden = false;
 }
 $('updNow').onclick = () => location.reload();

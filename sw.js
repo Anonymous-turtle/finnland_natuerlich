@@ -25,6 +25,9 @@ function refresh(){
     await Promise.all(FILES.map(async f => { try {
       const res = await fresh(f); if (!res.ok) return;
       const old = await c.match(f);
+      // Nie durch eine ältere Version ersetzen (GitHub-Server liefern nach einem Update kurz gemischt alt/neu)
+      const t = r => Date.parse(r.headers.get('last-modified') || '') || 0;
+      if (old && t(res) && t(old) && t(res) <= t(old)) return;
       if (old && same(await res.clone().arrayBuffer(), await old.arrayBuffer())) return;
       await c.put(f, res); if (old) changed = true;
     } catch(e) {} }));
