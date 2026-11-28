@@ -19,8 +19,8 @@ Wenn das Repository privat ist und GitHub Pages dafür nicht freigeschaltet ist,
 Dafür braucht das Gerät **einmal Internet**, zum Beispiel WLAN zu Hause.
 
 1. Die Adresse oben in **Chrome** öffnen.
-2. Rechts oben auf das Menü **⋮** tippen.
-3. **„App installieren“** wählen (je nach Version auch **„Zum Startbildschirm hinzufügen“**) und bestätigen.
+2. Oben in der Kasse auf den gelben Button **„⤓ App installieren“** tippen und bestätigen.
+3. Falls der Button nicht erscheint: rechts oben auf das Chrome-Menü **⋮** tippen, **„App installieren“** wählen (je nach Version auch **„Zum Startbildschirm hinzufügen“**) und bestätigen.
 4. Die Kasse über das neue Symbol **„Kasse“** auf dem Startbildschirm öffnen.
 5. Beim ersten Öffnen fragt die App: **„Welcher Standort?“** Hier den eigenen Stand antippen (SWE KS, FIN KS, HRO oder HL). Die Auswahl bleibt auf dem Gerät gespeichert.
 6. **Offline testen:** Flugmodus an, die App schließen und neu öffnen. Wenn die Produkte angezeigt werden, ist alles bereit.

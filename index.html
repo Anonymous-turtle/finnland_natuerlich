@@ -37,6 +37,8 @@ h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.01em}
 .picks button.on{background:var(--ink);color:var(--paper)}
 .curst{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f6efe3;border-radius:12px;padding:10px 12px;font-weight:700}
 .ghost{background:var(--bg2);border-radius:12px;padding:10px 16px;min-height:48px;font-weight:600}
+.inst{background:var(--gold);color:#2a1d00;font-weight:800}
+.inst[hidden]{display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .tile{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;padding:14px 14px 12px;min-height:100px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;box-shadow:0 3px 0 #0b2219;transition:transform .06s}
 .tile:active{transform:translateY(2px);box-shadow:0 1px 0 #0b2219}
@@ -127,6 +129,7 @@ h2{font-size:15px;font-weight:600;color:#cfe0d6;margin:22px 0 10px}
       <h1>Weihnachtsmarkt-Kasse</h1>
       <div class="hr">
         <span class="standl" id="standl"></span>
+        <button class="ghost inst" id="install" hidden>⤓ App installieren</button>
         <button class="ghost" id="openSet">☰ Menü</button>
       </div>
     </header>
@@ -194,11 +197,11 @@ const P = s => s.split('|').map(x => { const [n, p] = x.split('='); return {n, p
 const DEFAULTS = [
   {id:'swe', name:'SWE KS', products: P('Glögg=7|Snövit=7|Blaubeer-Glögi=7|heiße Blaubeere=6|Kinderpunsch=5.5|Tee=5.5|Nordlicht=8.5|Schoko Minttu=8.5|Heiße Schokolade=6.5|Bier=4.5|Sahne=0.5|Schuss=1.5|Elchburger=12.5|Grönsaksburgere=10.5|Lachssuppe=9.5|Lachsrolle=7|Polarrolle=7'),
     pfand: P('Tasse=2.5|Longdrink=2|Flasche/Shot/Geschirr=1')},
-  {id:'fin', name:'FIN KS', products: P('FinPunsch=7|Snövit=7|Trollentrunk=7|Bärenkuss=8|Gin & Juice=10.5|Nordlicht=8.5|Schoko Minttu=8.5|Schoko Salmi=8.5|Heiße Schokolade OHNE=6.5|Rentierblut=5.5|Bier=4.5|Heiße Schokolade MIT SAHNE=7|Sakmiakki 4cl=5|Finlandia Vodka 2cl=4|Minttu 2cl=4|Heisse/r Beerensaft/ Blaubeere=6|KiPu/Heisser Apfel=5.5|Tee=5.5|Lapplandwaffel=6|Schuss=1.5|Becher Kaffee=5.5'),
+  {id:'fin', name:'FIN KS', products: P('FinPunsch=7|Snövit=7|Trollentrunk=7|Bärenkuss=8|Gin & Juice=10.5|Nordlicht=8.5|Schoko Minttu=8.5|Schoko Salmi=8.5|Heiße Schokolade OHNE=6.5|Heiße Schokolade MIT SAHNE=7|Bier=4.5|Rentierblut=5.5|Sakmiakki 4cl=5|Finlandia Vodka 2cl=4|Minttu 2cl=4|Heisse/r Beerensaft/ Blaubeere=6|KiPu/Heisser Apfel=5.5|Tee=5.5|Lapplandwaffel=6|Schuss=1.5|Becher Kaffee=5.5'),
     pfand: P('Tasse=2.5|Longdrink=2|Flasche/Shot/Geschirr=1')},
-  {id:'hro', name:'HRO', products: P('FinPunsch=7|Lumikki=7|Trollentrunk=7|Bärenkuss=8|Gin n Juice=10.5|Nordlicht=8.5|Schoko Minttu=8.5|Schoko Salmi=8.5|Heiße Schokolade OHNE=6.5|Rentierblut=5.5|Bier=5.5|Heiße Schokolade MIT SAHNE=7|Sakmiakki 4cl=5|Finlandia Vodka 2cl=4|Minttu 2cl=4|Heisser Beerensaft=6|Heisser Apfel=5.5|Tee=5.5|Elchburger=12.5|Schuss=1.5'),
+  {id:'hro', name:'HRO', products: P('FinPunsch=7|Lumikki=7|Trollentrunk=7|Bärenkuss=8|Gin n Juice=10.5|Nordlicht=8.5|Schoko Minttu=8.5|Schoko Salmi=8.5|Heiße Schokolade OHNE=6.5|Heiße Schokolade MIT SAHNE=7|Bier=5.5|Rentierblut=5.5|Sakmiakki 4cl=5|Finlandia Vodka 2cl=4|Minttu 2cl=4|Heisser Beerensaft=6|Heisser Apfel=5.5|Tee=5.5|Elchburger=12.5|Schuss=1.5'),
     pfand: P('Tasse=2.5|Bierglas/Longdrink=2|Shotglas/Flasche=1')},
-  {id:'hl', name:'HL', products: P('FinPunsch=7.5|Lumikki=7.5|Trollentrunk=7.5|Bärenkuss=8.5|Gin n Juice=10.5|Nordlicht=9|Schoko Minttu=9|Schoko Salmi=9|Heiße Schokolade ohne=7|Rentierblut=5.5|Bier mit Flasche=4.5|Heiße Schokolade mit SAHNE=7.5|Sakmiakki 4cl=5|Finlandia Vodka 2cl=4|Minttu 2cl=4|Heisser Beerensaft=6.5|Heisser Apfel=6|Tee=6|Elchburger=12.5|Schuss=1.5'),
+  {id:'hl', name:'HL', products: P('FinPunsch=7.5|Lumikki=7.5|Trollentrunk=7.5|Bärenkuss=8.5|Gin n Juice=10.5|Nordlicht=9|Schoko Minttu=9|Schoko Salmi=9|Heiße Schokolade ohne=7|Heiße Schokolade mit SAHNE=7.5|Bier mit Flasche=4.5|Rentierblut=5.5|Sakmiakki 4cl=5|Finlandia Vodka 2cl=4|Minttu 2cl=4|Heisser Beerensaft=6.5|Heisser Apfel=6|Tee=6|Elchburger=12.5|Schuss=1.5'),
     pfand: P('Tasse=3|Bierglas/Longdrink=2|Shot/Flasche/ExtraEuro=1')}
 ];
 // ---- Icons: eigene SVG-Zeichnungen (40×40). Grundform ist die Glühweintasse,
@@ -217,6 +220,10 @@ const LEAF = (y = 28) => `<path d="M14 ${y}c0-5 3.5-8.5 9-8.5 0 5.5-3.5 8.5-9 8.
 const RIM_BERRIES = '<circle cx="24.5" cy="11" r="2.5" fill="#3d4fa6" stroke-width="1.2"/><circle cx="28" cy="12.3" r="2.5" fill="#3d4fa6" stroke-width="1.2"/><circle cx="26.6" cy="8.6" r="2.3" fill="#4a5fbd" stroke-width="1.2"/>';
 const CHOC = `<rect x="14" y="20" width="9" height="9" rx="1" fill="#7d4a2c" stroke="#e9c9a8" stroke-width="1"/><path d="M18.5 20v9M14 24.5h9" stroke="#e9c9a8" stroke-width="1"/>`;
 const CREAM = '<path d="M9.3 13.2c-1.6-2.8.8-5.4 3.6-4.6.3-2.6 3.2-3.8 5.6-2.4 2.2-1.2 5 .1 5.4 2.6 2.8-.6 5.2 2 3.8 4.6z" fill="#fff"/><circle cx="15" cy="10" r=".7" fill="#7a4a2e" stroke="none"/><circle cx="19.5" cy="8.5" r=".7" fill="#7a4a2e" stroke="none"/><circle cx="23" cy="10.5" r=".7" fill="#7a4a2e" stroke="none"/>';
+// Mandeln (hell) und Rosinen (dunkel) im Punsch
+const NUTS_RAISINS = '<ellipse cx="15" cy="21" rx="2.6" ry="1.6" fill="#e9c08a" stroke-width="1" transform="rotate(-25 15 21)"/><ellipse cx="22" cy="26.5" rx="2.6" ry="1.6" fill="#e9c08a" stroke-width="1" transform="rotate(20 22 26.5)"/>' +
+  '<ellipse cx="21.5" cy="20.5" rx="1.6" ry="1.3" fill="#3a1a24" stroke="#3a1a24" stroke-width=".9"/><ellipse cx="14.5" cy="27" rx="1.6" ry="1.3" fill="#3a1a24" stroke="#3a1a24" stroke-width=".9"/><ellipse cx="18.5" cy="30.5" rx="1.6" ry="1.3" fill="#3a1a24" stroke="#3a1a24" stroke-width=".9"/>';
+const ORANGE = '<circle cx="27.5" cy="11.5" r="4.6" fill="#f08a1c"/><circle cx="27.5" cy="11.5" r="3.2" fill="#ffd27a" stroke="none"/><path d="M27.5 8.3v6.4M24.3 11.5h6.4M25.2 9.2l4.6 4.6M29.8 9.2l-4.6 4.6" stroke="#f08a1c" stroke-width="1"/>';
 const RHOMB = (x, y, s, f, c) => `<path d="M${x} ${y-s}l${s} ${s}-${s} ${s}-${s}-${s}z" fill="${f}" stroke="${c}" stroke-width="1.2"/>`;
 const glass = (d, liquid, lc, extra = '') => `<path d="${d}" fill="#fff" stroke="none"/><path d="${liquid}" fill="${lc}" stroke="none"/>${extra}<path d="${d}"/>`;
 const TALL = 'M12.5 10h13l-1.6 24.5h-9.8z', TALL_L = 'M12.85 15h12.3l-1.25 19.5h-9.8z';
@@ -233,8 +240,7 @@ const roll = (body, inner, extra = '') => `<g transform="rotate(-25 19 20)"><rec
 
 const ICON = {
   glogg:   mug('#a51d2d', '#c22a3a', star()),
-  finpunsch: mug('#b4322a', '#cf4a2f', '<path d="M13.5 21c2.5 1 7.5 1 10 0M13.5 25.5c2.5 1 7.5 1 10 0" stroke="#f5c06a" stroke-width="1.6"/>', {post:
-    '<circle cx="27.5" cy="11.5" r="4.6" fill="#f08a1c"/><circle cx="27.5" cy="11.5" r="3.2" fill="#ffd27a" stroke="none"/><path d="M27.5 8.3v6.4M24.3 11.5h6.4M25.2 9.2l4.6 4.6M29.8 9.2l-4.6 4.6" stroke="#f08a1c" stroke-width="1"/>'}),
+  finpunsch: mug('#b4322a', '#cf4a2f', NUTS_RAISINS),
   snow:    mug('#f2d58a', '#f8e4a8', flake(18.5, 24, 5, '#2f6fa3', 1.8)),
   bbglogi: mug('#4a2466', '#5e2f80', star(.75), {post: RIM_BERRIES}),
   berry:   mug('#6a3f9c', '#7d4fb3', '<circle cx="15.5" cy="22" r="3" fill="#4a5fbd" stroke="#fff" stroke-width="1.2"/><circle cx="21.5" cy="22" r="3" fill="#4a5fbd" stroke="#fff" stroke-width="1.2"/><circle cx="18.5" cy="27.2" r="3" fill="#4a5fbd" stroke="#fff" stroke-width="1.2"/>'),
@@ -242,10 +248,9 @@ const ICON = {
   apple:   mug('#d99a2b', '#e9b04a', '<path d="M18.5 21.5c-1.5-1.2-5-.8-5 2.8 0 3 2.3 5.2 3.6 5.2.6 0 .9-.3 1.4-.3s.8.3 1.4.3c1.3 0 3.6-2.2 3.6-5.2 0-3.6-3.5-4-5-2.8z" fill="#d6262f" stroke="#fff" stroke-width="1"/><path d="M18.5 21.5c0-1.4.6-2.4 1.6-3" stroke="#fff" stroke-width="1.2"/><path d="M19.6 19.5c1.2-.9 2.6-.6 3 0-.8.9-2.1 1-3 0z" fill="#5aa13b" stroke="none"/>'),
   aurora:  mug('#1d2f5c', '#2b8f87', '<path d="M11 21c3-2.5 5 1 8-1.5s5-1 8-2" stroke="#4fe0a0" stroke-width="2"/><path d="M11 25c3-2.5 5 1 8-1.5s5-1 8-2" stroke="#b98cf0" stroke-width="2"/><circle cx="15" cy="30" r=".9" fill="#fff" stroke="none"/><circle cx="22.5" cy="29" r=".7" fill="#fff" stroke="none"/>'),
   troll:   mug('#7a1f3d', '#9b2d50', '<path d="M18.5 19l4 5h-2.2l3 4h-9.6l3-4h-2.2z" fill="#fff" stroke="none"/><path d="M18.5 28v2.5" stroke="#fff" stroke-width="1.6"/>'),
-  bear:    mug('#8b2c3a', '#a63848', '<path d="M18.5 29c-3.6-2.5-5.5-4.6-5.5-6.8a2.7 2.7 0 0 1 5.5-.9 2.7 2.7 0 0 1 5.5.9c0 2.2-1.9 4.3-5.5 6.8z" fill="#f2738f" stroke="#fff" stroke-width="1.2"/>', {steam: false, pre:
-    '<circle cx="11.5" cy="11" r="3" fill="#8a5a3b"/><circle cx="25.5" cy="11" r="3" fill="#8a5a3b"/><circle cx="11.5" cy="10.5" r="1.3" fill="#d9a77a" stroke="none"/><circle cx="25.5" cy="10.5" r="1.3" fill="#d9a77a" stroke="none"/>'}),
-  reindeer: mug('#6e0f1c', '#8e1b2a', '<path d="M18.5 19.5c2.5 3.2 3.8 5.2 3.8 6.8a3.8 3.8 0 0 1-7.6 0c0-1.6 1.3-3.6 3.8-6.8z" fill="#fff" stroke="none"/>', {steam: false, pre:
-    '<path d="M12.5 12V4.5M12.5 8l-3-3M12.5 10l-3.4-.8M24.5 12V4.5M24.5 8l3-3M24.5 10l3.4-.8" stroke="#8a5a3b" stroke-width="2"/>'}),
+  bear:    mug('#8b2c3a', '#a63848', '<path d="M18.5 29c-3.6-2.5-5.5-4.6-5.5-6.8a2.7 2.7 0 0 1 5.5-.9 2.7 2.7 0 0 1 5.5.9c0 2.2-1.9 4.3-5.5 6.8z" fill="#f2738f" stroke="#fff" stroke-width="1.2"/>', {steam: false, post: ORANGE}),
+  reindeer: glass(SHORT, SHORT_L, '#8e1b2a', '<path d="M19 25c1.6 2 2.4 3.3 2.4 4.3a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.3 2.4-4.3z" fill="#fff" stroke="none"/>') +
+    '<path d="M14.5 17.5V9M14.5 12.2l-2.8-2.8M14.5 14.5l-3.2-.8M23.5 17.5V9M23.5 12.2l2.8-2.8M23.5 14.5l3.2-.8" stroke="#8a5a3b" stroke-width="2"/>',
   choc:    mug('#5b3421', '#7a4a2e', CHOC),
   chocCream: mug('#5b3421', '#7a4a2e', CHOC, {steam: false, post: CREAM}),
   chocMint:  mug('#5b3421', '#7a4a2e', LEAF()),
@@ -307,6 +312,10 @@ const parse = s => { const v = parseFloat(String(s).trim().replace(/\s|€/g,'')
 let stands;
 try { stands = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
 if (!Array.isArray(stands) || stands.length !== DEFAULTS.length) stands = clone(DEFAULTS);
+// Gespeicherte Listen an die aktuelle Standard-Reihenfolge anpassen (Preise und eigene Produkte bleiben)
+stands.forEach((s, i) => { const ord = DEFAULTS[i].products.map(x => x.n), at = s.products.map(x => ord.indexOf(x.n));
+  const known = s.products.filter((x, j) => at[j] >= 0).sort((a, b) => ord.indexOf(a.n) - ord.indexOf(b.n));
+  s.products = s.products.map((x, j) => at[j] >= 0 ? known.shift() : x); });
 let cur = 0, chosen = false;
 try { const i = DEFAULTS.findIndex(s => s.id === localStorage.getItem(KEY_ST)); if (i >= 0) { cur = i; chosen = true; } } catch(e) {}
 const st = () => stands[cur];
@@ -466,6 +475,15 @@ function applyUpdate(){
   updReady = true; $('upd').hidden = false;
 }
 $('updNow').onclick = () => location.reload();
+// ---- „App installieren“ (Chrome/Edge/Samsung auf Android): Button nur zeigen, wenn der Browser es anbietet
+let instEv = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; $('install').hidden = false; });
+window.addEventListener('appinstalled', () => { instEv = null; $('install').hidden = true; });
+$('install').onclick = () => {
+  if (!instEv) return;
+  const ev = instEv; instEv = null; $('install').hidden = true;
+  ev.prompt(); // Abgelehnt? Chrome bietet es später von selbst erneut an, dann erscheint der Button wieder.
+};
 try { if ('serviceWorker' in navigator && isSecureContext) {
   const sw = navigator.serviceWorker, hadCtrl = !!sw.controller;
   sw.register('sw.js', {updateViaCache: 'none'}).then(reg => {
