@@ -8,11 +8,11 @@ Eine Kassen-App für den Weihnachtsmarktstand. Sie läuft im Browser und lässt 
 
 1. Das Gerät mit dem Internet verbinden, z. B. über WLAN.
 2. Die Adresse oben in **Chrome** öffnen.
-3. Auf den gelben Button **„⤓ App installieren“** tippen. Falls er fehlt: Chrome-Menü **⋮** → **„App installieren“** bzw. **„Zum Startbildschirm hinzufügen“**.
-4. Die App über das Symbol **„Kasse“** auf dem Startbildschirm öffnen und den eigenen Standort wählen (SWE KS, FIN KS, HRO oder HL).
+3. Den eigenen Standort wählen (SWE KS, FIN KS, HRO oder HL).
+4. Auf den gelben Button **„⤓ App installieren“** tippen und bestätigen. Falls er fehlt: Chrome-Menü **⋮** → **„App installieren“** bzw. **„Zum Startbildschirm hinzufügen“**. Danach die Kasse immer über das Symbol **„Kasse“** auf dem Startbildschirm öffnen.
 5. Zum Testen den Flugmodus einschalten und die App neu öffnen. Werden die Produkte angezeigt, ist alles bereit.
 
-Die ausführliche Anleitung mit Bedienung, Updates und Hinweisen steht in **[ANLEITUNG.md](ANLEITUNG.md)**.
+Die ausführliche Anleitung mit Bildern zu jedem Schritt steht in **[ANLEITUNG.md](ANLEITUNG.md)**.
 
 ## Für die Betreuung
 

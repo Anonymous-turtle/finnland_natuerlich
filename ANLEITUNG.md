@@ -1,43 +1,93 @@
-# Kasse als Offline-App auf Android
+# Kasse als Offline-App auf Android installieren
 
-Die Kasse ist eine Web-App. Einmal installiert, läuft sie wie eine normale App vom Startbildschirm. Danach braucht sie **kein Internet mehr**.
+Die Kasse wird einmal installiert und läuft danach wie eine normale App vom Startbildschirm. Danach braucht sie **kein Internet mehr**.
 
-## 1. Einmalig: online stellen (nur für die Person, die die Kasse betreut)
+**Das brauchst du:**
+- ein Android-Handy oder -Tablet mit **Chrome**
+- **einmal Internet**, z. B. WLAN zu Hause, nur für die Installation
 
-Damit Android die App offline speichern kann, muss sie über **https** erreichbar sein. Am einfachsten geht das mit GitHub Pages:
+> Die Bilder zeigen ein Beispiel. Je nach Gerät und Android-Version sieht es etwas anders aus.
 
-1. Den Code auf GitHub hochladen: `git push`
-2. Auf GitHub das Repository öffnen → **Settings** → **Pages**
-3. Unter „Build and deployment“: Source **Deploy from a branch**, Branch **main**, Ordner **/ (root)** → **Save**
-4. Nach ca. 1 Minute ist die Kasse erreichbar unter
-   **https://anonymous-turtle.github.io/finnland_natuerlich/**
+---
 
-Wenn das Repository privat ist und GitHub Pages dafür nicht freigeschaltet ist, kann man den Ordner auch per Drag & Drop auf <https://app.netlify.com/drop> hochladen. Das liefert ebenfalls eine https-Adresse.
+## Schritt 1: Adresse in Chrome öffnen
 
-## 2. Auf jedem Android-Handy oder -Tablet installieren
+Chrome öffnen und oben in die Adressleiste diese Adresse eingeben:
 
-Dafür braucht das Gerät **einmal Internet**, zum Beispiel WLAN zu Hause.
+**https://anonymous-turtle.github.io/finnland_natuerlich/**
 
-1. Die Adresse oben in **Chrome** öffnen.
-2. Oben in der Kasse auf den gelben Button **„⤓ App installieren“** tippen und bestätigen.
-3. Falls der Button nicht erscheint: rechts oben auf das Chrome-Menü **⋮** tippen, **„App installieren“** wählen (je nach Version auch **„Zum Startbildschirm hinzufügen“**) und bestätigen.
-4. Die Kasse über das neue Symbol **„Kasse“** auf dem Startbildschirm öffnen.
-5. Beim ersten Öffnen fragt die App: **„Welcher Standort?“** Hier den eigenen Stand antippen (SWE KS, FIN KS, HRO oder HL). Die Auswahl bleibt auf dem Gerät gespeichert.
-6. **Offline testen:** Flugmodus an, die App schließen und neu öffnen. Wenn die Produkte angezeigt werden, ist alles bereit.
+<img src="anleitung/01-adresse.png" width="280" alt="Chrome mit der Adresse der Kasse in der Adressleiste">
 
-## 3. Im Betrieb
+---
 
-- **Standort ändern:** **☰ Menü** → **Standort wechseln**. Die offene Bestellung wird dabei geleert.
-- **Preise ändern:** **☰ Menü** → Preise anpassen → **Speichern**. Änderungen gelten nur auf diesem Gerät und nur für den gewählten Standort.
-- Der Bildschirm bleibt an, solange die Kasse geöffnet ist.
+## Schritt 2: Standort wählen
+
+Die Kasse fragt: **„Willkommen! Welcher Standort?“**
+Den eigenen Stand antippen: **SWE KS**, **FIN KS**, **HRO** oder **HL**.
+
+Die Auswahl bleibt auf dem Gerät gespeichert. Später lässt sie sich über **☰ Menü → Standort wechseln** ändern.
+
+<img src="anleitung/02-standort.png" width="280" alt="Auswahl des Standorts beim ersten Öffnen">
+
+---
+
+## Schritt 3: „App installieren“ antippen
+
+Oben in der Kasse auf den gelben Button **„⤓ App installieren“** tippen.
+
+<img src="anleitung/03-installieren.png" width="280" alt="Gelber Button App installieren oben in der Kasse">
+
+> **Kein gelber Button zu sehen?** Dann weiter mit [Schritt 3b](#schritt-3b-falls-der-gelbe-button-fehlt).
+
+---
+
+## Schritt 4: Installation bestätigen
+
+Es erscheint ein Fenster **„App installieren“**. Auf **„Installieren“** tippen.
+
+<img src="anleitung/04-bestaetigen.png" width="280" alt="Fenster App installieren mit dem Button Installieren">
+
+Danach weiter mit [Schritt 5](#schritt-5-kasse-vom-startbildschirm-öffnen).
+
+---
+
+## Schritt 3b: Falls der gelbe Button fehlt
+
+1. Rechts oben in Chrome auf die drei Punkte **⋮** tippen.
+2. **„App installieren“** wählen. Je nach Version heißt es auch **„Zum Startbildschirm hinzufügen“**.
+3. Im nächsten Fenster mit **„Installieren“** bzw. **„Hinzufügen“** bestätigen.
+
+<img src="anleitung/05-menue.png" width="280" alt="Chrome-Menü mit dem Eintrag App installieren">
+
+---
+
+## Schritt 5: Kasse vom Startbildschirm öffnen
+
+Auf dem Startbildschirm ist jetzt das Symbol **„Kasse“** mit dem Tannenbaum. Die Kasse ab jetzt **immer über dieses Symbol** öffnen, nicht mehr über Chrome.
+
+<img src="anleitung/06-startbildschirm.png" width="280" alt="Startbildschirm mit dem neuen Symbol Kasse">
+
+---
+
+## Schritt 6: Offline testen
+
+1. Vom oberen Bildschirmrand nach unten wischen und den **Flugmodus** einschalten.
+
+   <img src="anleitung/07-flugmodus.png" width="280" alt="Schnelleinstellungen mit eingeschaltetem Flugmodus">
+
+2. Die Kasse ganz schließen und über das Symbol **„Kasse“** neu öffnen.
+3. Werden die Produkte angezeigt, ist alles bereit. Oben ist dann **keine Adressleiste** mehr zu sehen.
+
+   <img src="anleitung/08-offline-ok.png" width="280" alt="Kasse läuft im Flugmodus ohne Adressleiste">
+
+4. Den Flugmodus wieder ausschalten.
+
+**Fertig!** ✅
+
+---
 
 ## Gut zu wissen
 
-- **Updates kommen von selbst:** Nach einem neuen Commit (`git push`) prüft die App, ob es eine neue Version gibt. Das passiert beim Öffnen, wenn das Internet zurückkommt, wenn die App wieder in den Vordergrund kommt und alle 10 Minuten.
-  - Wenn gerade keine Bestellung offen ist, lädt die App die neue Version sofort neu.
-  - Wenn eine Bestellung offen ist, erscheint ein gelber Hinweis. Die neue Version wird dann bei **„Neue Bestellung“** geladen, oder sofort mit **„Jetzt laden“**.
-  - Der gewählte Standort und eigene Preise bleiben dabei erhalten. Ohne Internet läuft einfach die zuletzt geladene Version weiter.
-  - Bei GitHub Pages kann es nach dem Push bis zu 10 Minuten dauern, bis die neue Version ausgeliefert wird.
-- **Daten nicht löschen:** Wer in Chrome unter Einstellungen „Website-Daten löschen“ ausführt, löscht auch den gespeicherten Standort und eigene Preise. Die App fragt dann wieder nach dem Standort.
-- **Nur Chrome verwenden:** Andere Browser, z. B. der Samsung-Browser, funktionieren meist auch, aber Chrome ist getestet.
-- Die App **nicht** über eine lokale Datei (`file://…`) öffnen. So funktioniert der Offline-Modus nicht.
+- **Updates kommen von selbst**, sobald das Gerät Internet hat. Ist gerade eine Bestellung offen, erscheint ein gelber Hinweis. Die neue Version wird dann bei **„Neue Bestellung“** geladen. Standort und eigene Preise bleiben erhalten.
+- **Keine Website-Daten löschen:** Wer in Chrome „Website-Daten löschen“ ausführt, löscht auch den gespeicherten Standort und die eigenen Preise.
+- **Chrome verwenden:** Andere Browser, z. B. der Samsung-Browser, funktionieren meist auch, getestet ist aber Chrome.
